@@ -1,0 +1,370 @@
+/**
+ * トランジション定義 - 俊敏な反応性
+ *
+ * 機能: 統一されたアニメーション体験の提供
+ * 理由: 知覚的快楽とUXの向上
+ * 設計思想: 150-250msの俊敏な動き + 洗練されたeasing曲線
+ */
+
+/* ========================================
+   基本トランジション
+   ======================================== */
+
+/**
+ * 標準トランジション
+ *
+ * 機能: 最も汎用的なトランジション
+ * 用途: ホバー、色変更
+ */
+.transition-standard {
+  transition: all var(--duration-standard) var(--ease-standard);
+}
+
+/**
+ * 素早いトランジション
+ *
+ * 機能: 即座の反応
+ * 用途: ボタンホバー、インタラクション
+ */
+.transition-quick {
+  transition: all var(--duration-quick) var(--ease-standard);
+}
+
+/**
+ * 複雑なトランジション
+ *
+ * 機能: 複数プロパティの変化
+ * 用途: モーダル表示、複雑な状態変化
+ */
+.transition-complex {
+  transition: all var(--duration-complex) var(--ease-decelerate);
+}
+
+/* ========================================
+   個別プロパティトランジション
+   ======================================== */
+
+/**
+ * 変形トランジション
+ */
+.transition-transform {
+  transition: transform var(--duration-quick) var(--ease-standard);
+}
+
+/**
+ * 不透明度トランジション
+ */
+.transition-opacity {
+  transition: opacity var(--duration-standard) var(--ease-standard);
+}
+
+/**
+ * 影トランジション
+ */
+.transition-shadow {
+  transition: box-shadow var(--duration-quick) var(--ease-standard);
+}
+
+/**
+ * 色トランジション
+ */
+.transition-colors {
+  transition:
+    background-color var(--duration-quick) var(--ease-standard),
+    border-color var(--duration-quick) var(--ease-standard),
+    color var(--duration-quick) var(--ease-standard);
+}
+
+/* ========================================
+   ページ遷移アニメーション
+   ======================================== */
+
+/**
+ * フェードイン
+ *
+ * 機能: ページ読み込み時のフェード効果
+ */
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity var(--duration-standard) var(--ease-standard);
+}
+
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
+}
+
+/**
+ * スライドフェード（上から）
+ *
+ * 機能: ページ遷移時の上からスライド
+ */
+.slide-fade-enter-active,
+.slide-fade-leave-active {
+  transition:
+    opacity var(--duration-standard) var(--ease-standard),
+    transform var(--duration-standard) var(--ease-standard);
+}
+
+.slide-fade-enter-from {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+.slide-fade-leave-to {
+  opacity: 0;
+  transform: translateY(-8px);
+}
+
+/**
+ * スケールフェード
+ *
+ * 機能: モーダル表示時のスケール効果
+ */
+.scale-fade-enter-active,
+.scale-fade-leave-active {
+  transition:
+    opacity var(--duration-complex) var(--ease-decelerate),
+    transform var(--duration-complex) var(--ease-decelerate);
+}
+
+.scale-fade-enter-from {
+  opacity: 0;
+  transform: scale(0.95);
+}
+
+.scale-fade-leave-to {
+  opacity: 0;
+  transform: scale(0.95);
+}
+
+/* ========================================
+   マイクロインタラクション
+   ======================================== */
+
+/**
+ * リフトエフェクト
+ *
+ * 機能: ホバー時の浮き上がり
+ * 用途: カード、ボタン
+ */
+.hover-lift {
+  transition:
+    transform var(--duration-quick) var(--ease-standard),
+    box-shadow var(--duration-quick) var(--ease-standard);
+}
+
+.hover-lift:hover {
+  transform: translateY(-2px);
+}
+
+/**
+ * プレスエフェクト
+ *
+ * 機能: クリック時の押し込み
+ */
+.press-effect:active {
+  transform: translateY(0) scale(0.98);
+  transition: transform var(--duration-instant) var(--ease-sharp);
+}
+
+/**
+ * グローエフェクト
+ *
+ * 機能: ホバー時の発光
+ */
+.hover-glow {
+  transition: box-shadow var(--duration-quick) var(--ease-standard);
+}
+
+.hover-glow:hover {
+  box-shadow:
+    0 0 20px rgba(33, 150, 243, 0.3),
+    var(--elevation-2);
+}
+
+/* ========================================
+   リスト遷移
+   ======================================== */
+
+/**
+ * リスト項目のフェードイン
+ *
+ * 機能: リスト追加時のスムーズな表示
+ */
+.list-enter-active,
+.list-leave-active {
+  transition:
+    opacity var(--duration-standard) var(--ease-standard),
+    transform var(--duration-standard) var(--ease-standard);
+}
+
+.list-enter-from {
+  opacity: 0;
+  transform: translateX(-10px);
+}
+
+.list-leave-to {
+  opacity: 0;
+  transform: translateX(10px);
+}
+
+/**
+ * リスト移動アニメーション
+ */
+.list-move {
+  transition: transform var(--duration-complex) var(--ease-standard);
+}
+
+/* ========================================
+   スケルトンローダー
+   ======================================== */
+
+/**
+ * パルスアニメーション
+ *
+ * 機能: 読み込み中の視覚フィードバック
+ */
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.skeleton-pulse {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/**
+ * シマーアニメーション
+ *
+ * 機能: より洗練された読み込み表示
+ */
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.skeleton-shimmer {
+  background: linear-gradient(
+    90deg,
+    var(--neutral-200) 0%,
+    var(--neutral-100) 50%,
+    var(--neutral-200) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s ease-in-out infinite;
+}
+
+/* ========================================
+   スピナー
+   ======================================== */
+
+/**
+ * 回転アニメーション
+ */
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.spinner {
+  animation: spin 1s linear infinite;
+}
+
+/**
+ * フェードスピン（柔らかい回転）
+ */
+@keyframes fade-spin {
+  0%, 100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 1;
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.spinner-fade {
+  animation: fade-spin 1.2s ease-in-out infinite;
+}
+
+/* ========================================
+   スクロール制御
+   ======================================== */
+
+/**
+ * スムーススクロール
+ *
+ * 機能: アンカーリンクのスムーズな移動
+ */
+html {
+  scroll-behavior: smooth;
+}
+
+/**
+ * スクロールバーのスタイリング（Webkit）
+ */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--neutral-100);
+  border-radius: var(--radius-full);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--neutral-400);
+  border-radius: var(--radius-full);
+  transition: background var(--duration-quick) var(--ease-standard);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--neutral-500);
+}
+
+/* ========================================
+   アクセシビリティ
+   ======================================== */
+
+/**
+ * プレファードモーション設定への対応
+ *
+ * 機能: アニメーション無効化設定を尊重
+ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/**
+ * フォーカス表示の強化
+ *
+ * 機能: キーボードナビゲーション時の視認性向上
+ */
+:focus-visible {
+  outline: 2px solid var(--primary-500);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}

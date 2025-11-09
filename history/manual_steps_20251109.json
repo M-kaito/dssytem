@@ -1,0 +1,70 @@
+{
+  "session_id": "20251109",
+  "editor_file": "input/sample.txt",
+  "steps": [
+    {
+      "ts": 1762681309097,
+      "type": "regex_replace",
+      "params": {
+        "flags": "m",
+        "pattern": "^###\\s+(.*)$",
+        "replacement": "## $1"
+      },
+      "name": "split_chapter_v1",
+      "tags": [
+        "split",
+        "regex"
+      ],
+      "inputs": null,
+      "outputs": [
+        {
+          "id": "split_chapter_v1.fragments",
+          "slot": "fragments",
+          "label": "Fragments",
+          "pattern": "chapter_{index:03}.txt",
+          "description": "デモ用アーティファクト"
+        }
+      ],
+      "meta": {
+        "input": {
+          "mode": "filesystem",
+          "sourceId": null,
+          "path": "input/sample.txt"
+        },
+        "notes": "冒頭見出しを抽出して章ごとに分割"
+      }
+    },
+    {
+      "ts": 1762681309098,
+      "type": "case_convert",
+      "params": {
+        "mode": "upper"
+      },
+      "name": "uppercase_summary",
+      "tags": [
+        "format",
+        "uppercase"
+      ],
+      "inputs": [
+        "split_chapter_v1.fragments"
+      ],
+      "outputs": [
+        {
+          "id": "uppercase_summary.merged",
+          "slot": "merged",
+          "label": "Merged",
+          "pattern": "chapter_uppercase.txt",
+          "description": "デモ用アーティファクト"
+        }
+      ],
+      "meta": {
+        "input": {
+          "mode": "artifact",
+          "sourceId": "split_chapter_v1.fragments",
+          "path": null
+        },
+        "notes": "分割済みチャプターを大文字化"
+      }
+    }
+  ]
+}

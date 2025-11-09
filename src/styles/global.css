@@ -1,0 +1,141 @@
+/**
+ * グローバルスタイル - 透明感と質感の統一
+ *
+ * 機能: アプリケーション全体の基本スタイル定義
+ * 理由: フォント設定、背景、質感の統一
+ * 設計思想: 呼吸するUI + 俊敏な反応性
+ */
+
+/* ========================================
+   基本リセット
+   ======================================== */
+
+* {
+  font-family: 'Noto Sans JP', 'Roboto', sans-serif !important;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Noto Sans JP', 'Roboto', sans-serif !important;
+  /* 微細なグレー背景で奥行きを演出 */
+  background: linear-gradient(
+    135deg,
+    #FAFAFA 0%,
+    #F5F5F5 100%
+  );
+  /* テキストレンダリングの最適化 */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* Vuetifyコンポーネントのフォントを上書き */
+.v-application,
+.v-application * {
+  font-family: 'Noto Sans JP', 'Roboto', sans-serif !important;
+}
+
+/* ボタンテキストのフォント */
+.v-btn {
+  font-family: 'Noto Sans JP', 'Roboto', sans-serif !important;
+}
+
+/* カードタイトルのフォント */
+.v-card-title,
+.v-card-text {
+  font-family: 'Noto Sans JP', 'Roboto', sans-serif !important;
+}
+
+/* ツールバーのフォント */
+.v-toolbar-title {
+  font-family: 'Noto Sans JP', 'Roboto', sans-serif !important;
+}
+
+/* リスト項目のフォント */
+.v-list-item-title,
+.v-list-item-subtitle {
+  font-family: 'Noto Sans JP', 'Roboto', sans-serif !important;
+}
+
+/* テキストフィールドのフォント */
+.v-text-field input,
+.v-text-field label {
+  font-family: 'Noto Sans JP', 'Roboto', sans-serif !important;
+}
+
+/* アラートのフォント */
+.v-alert {
+  font-family: 'Noto Sans JP', 'Roboto', sans-serif !important;
+}
+
+/* ========================================
+   Vuetifyコンポーネントの質感向上
+   ======================================== */
+
+/* カードの質感向上 */
+.v-card {
+  transition:
+    transform var(--duration-quick) var(--ease-standard),
+    box-shadow var(--duration-quick) var(--ease-standard) !important;
+}
+
+/* ボタンの俊敏な反応 */
+.v-btn {
+  transition:
+    transform var(--duration-quick) var(--ease-standard),
+    box-shadow var(--duration-quick) var(--ease-standard),
+    background-color var(--duration-quick) var(--ease-standard) !important;
+}
+
+.v-btn:active {
+  transform: scale(0.98);
+}
+
+/* リストアイテムの微細なホバー */
+.v-list-item {
+  transition: background-color var(--duration-quick) var(--ease-standard) !important;
+}
+
+/* Navigation Drawerの質感 */
+.v-navigation-drawer {
+  border-right: 1px solid rgba(0, 0, 0, 0.06) !important;
+}
+
+/* App Barの質感 */
+.v-app-bar {
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06) !important;
+}
+
+/* ========================================
+   ページ遷移アニメーション
+   ======================================== */
+
+/* Vue Router transition */
+.v-main {
+  position: relative;
+}
+
+.page-enter-active,
+.page-leave-active {
+  transition:
+    opacity var(--duration-standard) var(--ease-standard),
+    transform var(--duration-standard) var(--ease-standard);
+}
+
+.page-enter-from {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+.page-leave-to {
+  opacity: 0;
+  transform: translateY(-8px);
+}

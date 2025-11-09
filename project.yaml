@@ -1,0 +1,61 @@
+version: 1
+meta:
+  project_name: d-creates-system-main
+  template: null
+  created_at: 2025-11-09
+  author: null
+  encoding: utf-8
+  newline: lf
+targets:
+  include:
+  - input/**/*.txt
+  exclude: []
+pipeline:
+- id: regex_replace_1762681309097
+  type: regex_replace
+  params:
+    flags: m
+    pattern: ^###\s+(.*)$
+    replacement: '## $1'
+  name: split_chapter_v1
+  tags:
+  - split
+  - regex
+  outputs:
+  - id: split_chapter_v1.fragments
+    slot: fragments
+    label: Fragments
+    pattern: chapter_{index:03}.txt
+    description: デモ用アーティファクト
+  meta:
+    input:
+      mode: filesystem
+      sourceId: null
+      path: input/sample.txt
+    notes: 冒頭見出しを抽出して章ごとに分割
+- id: case_convert_1762681309098
+  type: case_convert
+  params:
+    mode: upper
+  name: uppercase_summary
+  tags:
+  - format
+  - uppercase
+  inputs:
+  - split_chapter_v1.fragments
+  outputs:
+  - id: uppercase_summary.merged
+    slot: merged
+    label: Merged
+    pattern: chapter_uppercase.txt
+    description: デモ用アーティファクト
+  meta:
+    input:
+      mode: artifact
+      sourceId: split_chapter_v1.fragments
+      path: null
+    notes: 分割済みチャプターを大文字化
+output:
+  format: markdown
+  path: ./output/final_text.md
+  keep_intermediate: true

@@ -1,0 +1,248 @@
+/**
+ * グラスモーフィズム - ガラス質感のユーティリティクラス
+ *
+ * 機能: 透明感のあるガラス効果を提供
+ * 理由: 光と層による立体的な呼吸感の演出
+ * 設計思想: backdrop-filter + 微細な境界線 + 半透明背景
+ */
+
+/* ========================================
+   基本ガラス効果
+   ======================================== */
+
+/**
+ * 標準ガラスサーフェス
+ *
+ * 機能: 背景のブラー + 半透明白背景
+ * 用途: カード、パネル
+ */
+.glass-surface {
+  background: var(--glass-light);
+  backdrop-filter: blur(var(--blur-lg)) saturate(180%);
+  -webkit-backdrop-filter: blur(var(--blur-lg)) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: var(--elevation-1);
+}
+
+/**
+ * ガラスカード
+ *
+ * 機能: より強い不透明度のカード
+ * 用途: メインコンテンツカード
+ */
+.glass-card {
+  background: var(--glass-blur);
+  backdrop-filter: blur(var(--blur-md)) saturate(160%);
+  -webkit-backdrop-filter: blur(var(--blur-md)) saturate(160%);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: var(--elevation-2);
+  transition:
+    transform var(--duration-quick) var(--ease-standard),
+    box-shadow var(--duration-quick) var(--ease-standard);
+}
+
+.glass-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--elevation-3);
+}
+
+/**
+ * ガラスナビゲーション
+ *
+ * 機能: Navigation Drawer用の強いガラス効果
+ * 用途: サイドバー、ドロワー
+ */
+.glass-navigation {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(var(--blur-xl)) saturate(200%);
+  -webkit-backdrop-filter: blur(var(--blur-xl)) saturate(200%);
+  border-right: 1px solid rgba(0, 0, 0, 0.06);
+  box-shadow: var(--elevation-3);
+}
+
+/**
+ * ガラスヘッダー
+ *
+ * 機能: AppBar用の微細なガラス効果
+ * 用途: トップバー、ヘッダー
+ */
+.glass-header {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(var(--blur-lg)) saturate(170%);
+  -webkit-backdrop-filter: blur(var(--blur-lg)) saturate(170%);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  box-shadow: var(--elevation-1);
+}
+
+/* ========================================
+   ガラスダイアログ
+   ======================================== */
+
+/**
+ * モーダル・ダイアログ用ガラス効果
+ *
+ * 機能: 深い階層感のあるダイアログ
+ * 用途: Modal、Dialog
+ */
+.glass-dialog {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(var(--blur-xl)) saturate(180%);
+  -webkit-backdrop-filter: blur(var(--blur-xl)) saturate(180%);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: var(--elevation-4);
+  border-radius: var(--radius-xl);
+}
+
+/* ========================================
+   インプット・フィールド
+   ======================================== */
+
+/**
+ * ガラス質感の入力フィールド
+ *
+ * 機能: 柔らかい入力エリア
+ * 用途: テキストフィールド、テキストエリア
+ */
+.glass-input {
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(var(--blur-sm)) saturate(150%);
+  -webkit-backdrop-filter: blur(var(--blur-sm)) saturate(150%);
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  transition:
+    border-color var(--duration-quick) var(--ease-standard),
+    background var(--duration-quick) var(--ease-standard);
+}
+
+.glass-input:focus,
+.glass-input:focus-within {
+  background: rgba(255, 255, 255, 0.8);
+  border-color: var(--primary-500);
+  outline: none;
+}
+
+/* ========================================
+   スクリム（オーバーレイ）
+   ======================================== */
+
+/**
+ * ガラススクリム
+ *
+ * 機能: モーダル背景のブラー効果
+ * 用途: Dialog背景、Drawer背景
+ */
+.glass-scrim {
+  background: var(--scrim-medium);
+  backdrop-filter: blur(var(--blur-sm));
+  -webkit-backdrop-filter: blur(var(--blur-sm));
+}
+
+/* ========================================
+   ホバー・インタラクション
+   ======================================== */
+
+/**
+ * ガラスボタン
+ *
+ * 機能: 微細な反応を持つボタン
+ * 用途: アクションボタン
+ */
+.glass-button {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(var(--blur-md));
+  -webkit-backdrop-filter: blur(var(--blur-md));
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  transition:
+    transform var(--duration-quick) var(--ease-standard),
+    background var(--duration-quick) var(--ease-standard),
+    box-shadow var(--duration-quick) var(--ease-standard);
+}
+
+.glass-button:hover {
+  background: rgba(255, 255, 255, 0.85);
+  transform: translateY(-1px);
+  box-shadow: var(--elevation-2);
+}
+
+.glass-button:active {
+  transform: translateY(0) scale(0.98);
+}
+
+/* ========================================
+   バリエーション - 色付きガラス
+   ======================================== */
+
+/**
+ * プライマリガラス
+ *
+ * 機能: アクセントカラーのガラス効果
+ */
+.glass-primary {
+  background: rgba(33, 150, 243, 0.1);
+  backdrop-filter: blur(var(--blur-md));
+  -webkit-backdrop-filter: blur(var(--blur-md));
+  border: 1px solid rgba(33, 150, 243, 0.2);
+}
+
+/**
+ * サクセスガラス
+ */
+.glass-success {
+  background: rgba(76, 175, 80, 0.1);
+  backdrop-filter: blur(var(--blur-md));
+  -webkit-backdrop-filter: blur(var(--blur-md));
+  border: 1px solid rgba(76, 175, 80, 0.2);
+}
+
+/**
+ * ワーニングガラス
+ */
+.glass-warning {
+  background: rgba(251, 140, 0, 0.1);
+  backdrop-filter: blur(var(--blur-md));
+  -webkit-backdrop-filter: blur(var(--blur-md));
+  border: 1px solid rgba(251, 140, 0, 0.2);
+}
+
+/**
+ * エラーガラス
+ */
+.glass-error {
+  background: rgba(229, 57, 53, 0.1);
+  backdrop-filter: blur(var(--blur-md));
+  -webkit-backdrop-filter: blur(var(--blur-md));
+  border: 1px solid rgba(229, 57, 53, 0.2);
+}
+
+/* ========================================
+   アクセシビリティ
+   ======================================== */
+
+/**
+ * プレファードモーション設定への対応
+ *
+ * 機能: アニメーション無効化設定を尊重
+ */
+@media (prefers-reduced-motion: reduce) {
+  .glass-card,
+  .glass-button,
+  .glass-input {
+    transition: none;
+  }
+}
+
+/**
+ * 低スペック端末への対応
+ *
+ * 機能: backdrop-filter非対応時のフォールバック
+ */
+@supports not (backdrop-filter: blur(1px)) {
+  .glass-surface,
+  .glass-card,
+  .glass-navigation,
+  .glass-header,
+  .glass-dialog,
+  .glass-input,
+  .glass-button {
+    background: rgba(255, 255, 255, 0.95);
+  }
+}

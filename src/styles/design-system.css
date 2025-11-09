@@ -1,0 +1,183 @@
+/**
+ * デザインシステム - CSS変数定義
+ *
+ * 機能: アプリケーション全体のデザイントークンを定義
+ * 理由: 一貫性のある視覚言語とメンテナンス性の向上
+ * 設計思想: Material Design 3 + 透明感 + 俊敏な反応性
+ */
+
+:root {
+  --app-font-size-base: 16px;
+  font-size: var(--app-font-size-base, 16px);
+
+  /* ========================================
+     カラーシステム - ニュートラルトーン
+     ======================================== */
+
+  /* グレースケール（50-900） */
+  --neutral-50: #FAFAFA;
+  --neutral-100: #F5F5F5;
+  --neutral-200: #EEEEEE;
+  --neutral-300: #E0E0E0;
+  --neutral-400: #BDBDBD;
+  --neutral-500: #9E9E9E;
+  --neutral-600: #757575;
+  --neutral-700: #616161;
+  --neutral-800: #424242;
+  --neutral-900: #212121;
+
+  /* ========================================
+     カラーシステム - アクセントカラー（低彩度青系）
+     ======================================== */
+
+  --primary-50: #E3F2FD;
+  --primary-100: #BBDEFB;
+  --primary-200: #90CAF9;
+  --primary-300: #64B5F6;
+  --primary-400: #42A5F5;
+  --primary-500: #2196F3;
+  --primary-600: #1E88E5;
+  --primary-700: #1976D2;
+  --primary-800: #1565C0;
+  --primary-900: #0D47A1;
+
+  /* セマンティックカラー */
+  --color-success: #4CAF50;
+  --color-warning: #FB8C00;
+  --color-error: #E53935;
+  --color-info: #2196F3;
+
+  /* ========================================
+     透明度レイヤー（Alpha Channel）
+     ======================================== */
+
+  --glass-light: rgba(255, 255, 255, 0.7);
+  --glass-medium: rgba(255, 255, 255, 0.5);
+  --glass-dark: rgba(0, 0, 0, 0.05);
+  --glass-blur: rgba(255, 255, 255, 0.85);
+
+  /* スクリム（オーバーレイ） */
+  --scrim-light: rgba(0, 0, 0, 0.12);
+  --scrim-medium: rgba(0, 0, 0, 0.32);
+  --scrim-dark: rgba(0, 0, 0, 0.54);
+
+  /* ========================================
+     Elevation（光と影の階調）- 5段階
+     ======================================== */
+
+  --elevation-0: none;
+
+  --elevation-1:
+    0 1px 3px rgba(0, 0, 0, 0.12),
+    0 1px 2px rgba(0, 0, 0, 0.08);
+
+  --elevation-2:
+    0 3px 6px rgba(0, 0, 0, 0.10),
+    0 2px 4px rgba(0, 0, 0, 0.06);
+
+  --elevation-3:
+    0 6px 12px rgba(0, 0, 0, 0.08),
+    0 4px 8px rgba(0, 0, 0, 0.04);
+
+  --elevation-4:
+    0 12px 24px rgba(0, 0, 0, 0.06),
+    0 8px 16px rgba(0, 0, 0, 0.03);
+
+  --elevation-5:
+    0 24px 48px rgba(0, 0, 0, 0.04),
+    0 16px 32px rgba(0, 0, 0, 0.02);
+
+  /* ========================================
+     タイポグラフィ - 呼吸する文字組み
+     ======================================== */
+
+  /* フォントウェイト */
+  --font-weight-light: 300;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-bold: 700;
+
+  /* 行間 */
+  --line-height-tight: 1.25;
+  --line-height-normal: 1.5;
+  --line-height-relaxed: 1.75;
+
+  /* 字間 */
+  --letter-spacing-tight: -0.02em;
+  --letter-spacing-normal: 0;
+  --letter-spacing-wide: 0.02em;
+
+  /* フォントサイズ */
+  --text-xs: 0.75rem;    /* 12px */
+  --text-sm: 0.875rem;   /* 14px */
+  --text-base: 1rem;     /* 16px */
+  --text-lg: 1.125rem;   /* 18px */
+  --text-xl: 1.25rem;    /* 20px */
+  --text-2xl: 1.5rem;    /* 24px */
+  --text-3xl: 1.875rem;  /* 30px */
+  --text-4xl: 2.25rem;   /* 36px */
+
+  /* ========================================
+     スペーシング - 8pxグリッドシステム
+     ======================================== */
+
+  --spacing-1: 0.25rem;  /* 4px */
+  --spacing-2: 0.5rem;   /* 8px */
+  --spacing-3: 0.75rem;  /* 12px */
+  --spacing-4: 1rem;     /* 16px */
+  --spacing-5: 1.25rem;  /* 20px */
+  --spacing-6: 1.5rem;   /* 24px */
+  --spacing-8: 2rem;     /* 32px */
+  --spacing-10: 2.5rem;  /* 40px */
+  --spacing-12: 3rem;    /* 48px */
+  --spacing-16: 4rem;    /* 64px */
+
+  /* ========================================
+     ボーダーラジウス - 柔らかい角丸
+     ======================================== */
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-2xl: 24px;
+  --radius-full: 9999px;
+
+  /* ========================================
+     トランジション - 俊敏な反応性
+     ======================================== */
+
+  /* Easing曲線 */
+  --ease-standard: cubic-bezier(0.4, 0.0, 0.2, 1);
+  --ease-decelerate: cubic-bezier(0.0, 0.0, 0.2, 1);
+  --ease-accelerate: cubic-bezier(0.4, 0.0, 1, 1);
+  --ease-sharp: cubic-bezier(0.4, 0.0, 0.6, 1);
+
+  /* デュレーション */
+  --duration-instant: 100ms;
+  --duration-quick: 150ms;
+  --duration-standard: 200ms;
+  --duration-complex: 250ms;
+
+  /* ========================================
+     Z-Index階層
+     ======================================== */
+
+  --z-base: 0;
+  --z-dropdown: 1000;
+  --z-sticky: 1020;
+  --z-fixed: 1030;
+  --z-modal-backdrop: 1040;
+  --z-modal: 1050;
+  --z-popover: 1060;
+  --z-tooltip: 1070;
+
+  /* ========================================
+     ブラー強度
+     ======================================== */
+
+  --blur-sm: 8px;
+  --blur-md: 16px;
+  --blur-lg: 24px;
+  --blur-xl: 32px;
+}
